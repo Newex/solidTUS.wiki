@@ -58,6 +58,17 @@ The `uploadMetaHandler` is an `IUploadMetaHandler`.
 The `uploadStorageHandler` is an `IUploadStorageHandler`.  
 Both can be injected using DI via the `Controller` constructor.
 
+After this remember to set `HasTermination` to true during startup.
+
+```csharp
+builder.Services.AddTus().Configuration(options =>
+{
+    options.HasTermination = true;
+});
+```
+
+This will ensure that when a client does a service discovery via `HTTP OPTIONS` that this will respond with `Tus-Extension: termination` (omitted other extensions).
+
 ## Considerations
 When implementing the delete function do consider how a malicious user would abuse this.
 
@@ -65,4 +76,10 @@ Do not blindly trust any user input.
 - Example if you have different `user-roles` should an `admin` be able to terminate an upload that is still in progress?  
 - Do you ensure that the same user that initiated the upload is also the same that requested the termination?  
 - Instead of deleting files should you move them to a "Trashcan" so the user can undo a termination?
-- Is the file that is terminated actually the uploaded file and not a system file?
+- Is the file that is terminated actually the uploaded file and not a system file or any other file?
+
+## Why not add Termination as an Attribute like the Upload?
+I don't want to force library users on how to manage their files.
+
+I also think that the implementation is easy enough and follow the ASP.NET coding "spirit".  
+If you have an idea how this could look like from a users perspective and you want to contribute, please do not hesitate to do so.
