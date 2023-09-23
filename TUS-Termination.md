@@ -27,7 +27,7 @@ Example of this:
 
 ```csharp
 [HttpDelete("upload/{fileId}")]
-public async Task<ActionResult> Terminate(string fileId)
+public async Task<ActionResult> Terminate(string fileId, CancellationToken cancellationToken)
 {
     var info = await uploadMetaHandler.GetResourceAsync(fileId, cancellationToken);
 
