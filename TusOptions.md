@@ -38,16 +38,16 @@ This enum can have 3 values: `AbsoluteExpiration`, `SlidingExpiration` or `Slide
 **AbsoluteExpiration**  
 Is a fixed time set by when the upload was created.
 
-![absolute_explanation](/images/absolute_expiration.png)
+![absolute_explanation](https://raw.githubusercontent.com/wiki/Newex/solidTUS/images/absolute_expiration.png)
 
 **SlidingExpiration**  
 Is calculated by the last time the upload was modified, which then starts the countdown to expiration.
 
-![sliding_explanation](/images/sliding_expiration.png)
+![sliding_explanation](https://raw.githubusercontent.com/wiki/Newex/solidTUS/images/sliding_expiration.png)
 
 **SlideAfterAbsolute**  
 Is calculated by first having an absolute deadline. If the upload is still in progress after the absolute deadline, and an interruption occurs, then the sliding expiration will be used.
 
 When the sliding expiration window is expired, the upload is considered expired.
 
-![sliding_absolute_explanation](/images/sliding_after_absolute.png)
+![sliding_absolute_explanation](https://raw.githubusercontent.com/wiki/Newex/solidTUS/images/sliding_after_absolute.png)
