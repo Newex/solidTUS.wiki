@@ -1,21 +1,11 @@
 # How to implement TUS-Termination
 To implement the termination functionality you must ensure that the url path to the upload endpoint and the termination endpoint are the same.
 
-```csharp
-// Url example "/upload/myFileId123"
-[TusUpload("upload/{fileId}")]
-public async Task<ActionResult> Upload(string fileId, [FromServices] TusUploadContext context)
-```
+![upload_attribute](https://raw.githubusercontent.com/wiki/Newex/solidTUS/images/tus-upload-attr.png)
+
 Then you can create a basic termination endpoint using regular ASP.NET Core like so:
 
-```csharp
-// Same url endpoint but for DELETE
-[HttpDelete("upload/{fileId}")]
-public async Task<ActionResult> Terminate(string fileId)
-{
-    // BODY
-}
-```
+![termination_attribute](https://raw.githubusercontent.com/wiki/Newex/solidTUS/images/tus-delete-attr.png)
 
 ## Requirements
 The specs for [TUS-Termination](https://tus.io/protocols/resumable-upload#termination) are:
@@ -26,7 +16,7 @@ The specs for [TUS-Termination](https://tus.io/protocols/resumable-upload#termin
 Example of this:
 
 ```csharp
-[HttpDelete("upload/{fileId}")]
+[TusDelete("upload/{fileId}")]
 public async Task<ActionResult> Terminate(string fileId, CancellationToken cancellationToken)
 {
     var info = await uploadMetaHandler.GetResourceAsync(fileId, cancellationToken);
@@ -54,8 +44,8 @@ public async Task<ActionResult> Terminate(string fileId, CancellationToken cance
 }
 ```
 
-The `uploadMetaHandler` is an `IUploadMetaHandler`.  
-The `uploadStorageHandler` is an `IUploadStorageHandler`.  
+The `uploadMetaHandler` is an [IUploadMetaHandler](/UploadMetaHandler).  
+The `uploadStorageHandler` is an [IUploadStorageHandler](/UploadStorageHandler).  
 Both can be injected using DI via the `Controller` constructor.
 
 After this remember to set `HasTermination` to true during startup.
@@ -67,7 +57,7 @@ builder.Services.AddTus().Configuration(options =>
 });
 ```
 
-This will ensure that when a client does a service discovery via `HTTP OPTIONS` that this will respond with `Tus-Extension: termination` (omitted other extensions).
+This will ensure that when a client does a service discovery via `HTTP OPTIONS` that this will include `Tus-Extension: termination...` (omitted other extensions).
 
 ## Considerations
 When implementing the delete function do consider how a malicious user would abuse this.
