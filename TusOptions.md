@@ -72,7 +72,7 @@ You do not have to think about active uploads that have expired - because on eac
 
 This means that if an upload has expired before the job runner has run, SolidTUS will detect this before accepting the upload and call the `ExpiredUploadAsync` method on `IExpiredUploadHandler` thereby handling the expired upload.
 
-The default expired upload handler will delete both the incomplete upload and the related solidtus metadata json file. See [IExpiredUploadHandler](/Newex/wiki/IExpiredUploadHandler) for more explanations.
+The default expired upload handler will delete both the incomplete upload and the related solidtus metadata json file. See [ExpiredUploadHandler](/Newex/solidTUS/wiki/ExpiredUploadHandler) for more explanations.
 
 ### HasTermination
 Toggles if the server should advertise the TUS-Termination extension capability.
