@@ -44,8 +44,8 @@ public async Task<ActionResult> Terminate(string fileId, CancellationToken cance
 }
 ```
 
-The `uploadMetaHandler` is an [IUploadMetaHandler](/UploadMetaHandler).  
-The `uploadStorageHandler` is an [IUploadStorageHandler](/UploadStorageHandler).  
+The `uploadMetaHandler` is an [IUploadMetaHandler](/Newex/solidTUS/wiki/UploadMetaHandler).  
+The `uploadStorageHandler` is an [IUploadStorageHandler](/Newex/solidTUS/wiki/UploadStorageHandler).  
 Both can be injected using DI via the `Controller` constructor.
 
 After this remember to set `HasTermination` to true during startup.
