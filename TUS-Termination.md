@@ -39,7 +39,7 @@ public async Task<ActionResult> Terminate(string fileId, CancellationToken cance
     }
 
     // Delete info and file respond 204
-    await uploadStorageHandler.DeleteFileAsync(info);
+    await uploadStorageHandler.DeleteFileAsync(info, cancellationToken);
     return NoContent();
 }
 ```
