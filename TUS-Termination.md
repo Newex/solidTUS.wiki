@@ -67,9 +67,3 @@ Do not blindly trust any user input.
 - Do you ensure that the same user that initiated the upload is also the same that requested the termination?  
 - Instead of deleting files should you move them to a "Trashcan" so the user can undo a termination?
 - Is the file that is terminated actually the uploaded file and not a system file or any other file?
-
-## Why not add Termination as an Attribute like the Upload?
-I don't want to force library users on how to manage their files.
-
-I also think that the implementation is easy enough and follow the ASP.NET coding "spirit".  
-If you have an idea how this could look like from a users perspective and you want to contribute, please do not hesitate to do so.
