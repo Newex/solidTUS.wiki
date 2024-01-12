@@ -1,11 +1,28 @@
 # How to implement TUS-Termination
 To implement the termination functionality you must ensure that the url path to the upload endpoint and the termination endpoint are the same.
 
-![upload_attribute](https://raw.githubusercontent.com/wiki/Newex/solidTUS/images/tus-upload-attr.png)
+Ensure that the route to the upload and termination endpoint are the same.
 
-Then you can create a basic termination endpoint using regular ASP.NET Core like so:
+```csharp
+[TusUpload("upload/{fileId}")]
+public async Task<ActionResult> Upload(string fileId)
+```
 
-![termination_attribute](https://raw.githubusercontent.com/wiki/Newex/solidTUS/images/tus-delete-attr.png)
+```csharp
+[TusDelete("upload/{fileId}")]
+public async Task<ActionResult> Terminate(string fileId)
+```
+
+If you want the server discovery to announce the Tus-Termination capability, add this to the startup:
+
+```csharp
+builder.Services.AddTus(options =>
+{
+    options.HasTermination = true;
+});
+```
+
+This will ensure that when a client does a service discovery via `HTTP OPTIONS` that this will include `Tus-Extension: termination...` (omitted other extensions).
 
 ## Requirements
 The specs for [TUS-Termination](https://tus.io/protocols/resumable-upload#termination) are:
@@ -48,16 +65,6 @@ The `uploadMetaHandler` is an [IUploadMetaHandler](/Newex/solidTUS/wiki/UploadMe
 The `uploadStorageHandler` is an [IUploadStorageHandler](/Newex/solidTUS/wiki/UploadStorageHandler).  
 Both can be injected using DI via the `Controller` constructor.
 
-After this remember to set `HasTermination` to true during startup.
-
-```csharp
-builder.Services.AddTus().Configuration(options =>
-{
-    options.HasTermination = true;
-});
-```
-
-This will ensure that when a client does a service discovery via `HTTP OPTIONS` that this will include `Tus-Extension: termination...` (omitted other extensions).
 
 ## Considerations
 When implementing the delete function do consider how a malicious user would abuse this.
